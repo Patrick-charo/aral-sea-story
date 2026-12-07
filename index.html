@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>The Aral Sea: Anatomy of a Vanishing Lake</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 900px; margin: 2rem auto; padding: 0 1rem; }
+    h1 { margin-bottom: 0.25rem; }
+    .source { font-size: 0.85rem; color: #555; }
+  </style>
+</head>
+<body>
+  <h1>The Aral Sea: Anatomy of a Vanishing Lake</h1>
+  <p>Surface water area in the Aral Sea region, 1984 to 2021.</p>
+  <canvas id="areaChart"></canvas>
+  <p class="source">
+    Source: Pekel, J.-F., et al. (2016), JRC Global Surface Water, via Google Earth Engine.
+    Accessed 7 December 2026.
+  </p>
+
+  <script>
+    fetch('data/aral_water_area.csv')
+      .then(r => r.text())
+      .then(text => {
+        const lines = text.trim().split('\n');
+        const header = lines[0].split(',');
+        const yi = header.indexOf('year');
+        const ai = header.indexOf('area_km2');
+        const rows = lines.slice(1).map(l => l.split(','));
+        const data = rows
+          .map(r => ({ year: +r[yi], area: +r[ai] }))
+          .sort((a, b) => a.year - b.year);
+
+        new Chart(document.getElementById('areaChart'), {
+          type: 'line',
+          data: {
+            labels: data.map(d => d.year),
+            datasets: [{
+              label: 'Water area (km²)',
+              data: data.map(d => d.area),
+              borderColor: '#1d6fb8',
+              backgroundColor: 'rgba(29,111,184,0.15)',
+              fill: true,
+              tension: 0.2
+            }]
+          },
+          options: { scales: { y: { beginAtZero: true, title: { display: true, text: 'km²' } } } }
+        });
+      });
+  </script>
+</body>
+</html>
