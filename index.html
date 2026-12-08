@@ -91,10 +91,9 @@
   <h2>Water area over time</h2>
   <canvas id="areaChart"></canvas>
   <p class="source">
-    Red points mark years when a large part of the study area had no satellite observation,
-    so the water area for those years is likely underestimated.<br />
-    Source: Pekel, J.-F., et al. (2016), JRC Global Surface Water, via Google Earth Engine.
-    Accessed 7 December 2026.
+  Years with large satellite data gaps (1984, 1985, 1988, 1995 and 1997) are left out of the line, which connects across them.<br />
+  Source: Pekel, J.-F., et al. (2016), JRC Global Surface Water, via Google Earth Engine.
+  Accessed 7 December 2026. 
   </p>
 
   <script>
@@ -129,10 +128,11 @@
             labels: data.map(d => d.year),
             datasets: [{
               label: 'Water area (km²)',
-              data: data.map(d => d.area),
+              data: data.map(d => d.nodata > NODATA_LIMIT ? null : d.area),
               borderColor: '#1d6fb8',
               backgroundColor: 'rgba(29,111,184,0.15)',
               fill: true,
+              spanGaps: true,
               tension: 0.2,
               pointBackgroundColor: flagged.map(f => f ? '#d62728' : '#1d6fb8'),
               pointRadius: flagged.map(f => f ? 6 : 3)
