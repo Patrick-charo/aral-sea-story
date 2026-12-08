@@ -32,23 +32,31 @@
 
   <canvas id="areaChart"></canvas>
   <p class="source">
+    Red points mark years when a large part of the study area had no satellite observation,
+    so the water area for those years is likely underestimated.<br />
     Source: Pekel, J.-F., et al. (2016), JRC Global Surface Water, via Google Earth Engine.
     Accessed 7 December 2026.
   </p>
 
   <script>
     // ---------- Chart ----------
-    fetch('data/aral_water_area.csv')
+    const NODATA_LIMIT = 10000; // km2 of "no observation" above which a year is flagged
+
+    fetch('data/aral_water_area_v2.csv')
       .then(r => r.text())
       .then(text => {
         const lines = text.trim().split('\n');
-        const header = lines[0].split(',');
+        const header = lines[0].split(',').map(h => h.trim());
         const yi = header.indexOf('year');
         const ai = header.indexOf('area_km2');
-        const rows = lines.slice(1).map(l => l.split(','));
-        const data = rows
-          .map(r => ({ year: +r[yi], area: +r[ai] }))
+        const ni = header.indexOf('nodata_km2');
+
+        const data = lines.slice(1)
+          .map(l => l.split(','))
+          .map(r => ({ year: +r[yi], area: +r[ai], nodata: +r[ni] }))
           .sort((a, b) => a.year - b.year);
+
+        const flagged = data.map(d => d.nodata > NODATA_LIMIT);
 
         new Chart(document.getElementById('areaChart'), {
           type: 'line',
@@ -60,10 +68,21 @@
               borderColor: '#1d6fb8',
               backgroundColor: 'rgba(29,111,184,0.15)',
               fill: true,
-              tension: 0.2
+              tension: 0.2,
+              pointBackgroundColor: flagged.map(f => f ? '#d62728' : '#1d6fb8'),
+              pointRadius: flagged.map(f => f ? 6 : 3)
             }]
           },
-          options: { scales: { y: { beginAtZero: true, title: { display: true, text: 'km²' } } } }
+          options: {
+            scales: { y: { beginAtZero: true, title: { display: true, text: 'km²' } } },
+            plugins: {
+              tooltip: {
+                callbacks: {
+                  afterLabel: ctx => 'No-data area: ' + Math.round(data[ctx.dataIndex].nodata).toLocaleString() + ' km²'
+                }
+              }
+            }
+          }
         });
       });
 
