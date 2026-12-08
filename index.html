@@ -45,7 +45,7 @@
     <div class="step" data-lon="60" data-lat="45" data-zoom="5" data-date="2000-08-20">
       <div class="card">
         <h3>1. Before</h3>
-        <p>Until the 1960s the Aral Sea was a vast inland sea fed by two great rivers, the Amu Darya and the Syr Darya, and supported fishing towns along its shores. [Add facts here, with a citation.]</p>
+        <p>The Aral Sea was once the fourth-largest lake on Earth. Its southern part was fed by the Amu Darya and its northern part by the Syr Darya, and together they formed a large inland lake that moderated the region's continental climate and supported a productive fishing industry. (NASA Earth Observatory, 2003)</p>
         <p class="source">Earliest MODIS imagery available is from 2000, so this view already shows a shrunken sea.</p>
       </div>
     </div>
@@ -53,7 +53,7 @@
     <div class="step" data-lon="62.5" data-lat="41.5" data-zoom="6" data-date="2025-08-20">
       <div class="card">
         <h3>2. The cause</h3>
-        <p>Large-scale irrigation, mainly for cotton, diverted water from the Amu Darya and Syr Darya before it could reach the sea. The green patches are irrigated land. [Add facts here, with a citation.]</p>
+        <p>In the 1950s and 1960s, the Soviet government diverted the region's two major rivers, the Amu Darya and the Syr Darya, to irrigate farmland. The water turned desert into fields of cotton and other crops, but the sea those rivers had fed was devastated. (NASA Earth Observatory, 2009; 2012)</p>
       </div>
     </div>
 
@@ -91,9 +91,9 @@
   <h2>Water area over time</h2>
   <canvas id="areaChart"></canvas>
   <p class="source">
-  Years with large satellite data gaps (1984, 1985, 1988, 1995 and 1997) are left out of the line, which connects across them.<br />
-  Source: Pekel, J.-F., et al. (2016), JRC Global Surface Water, via Google Earth Engine.
-  Accessed 7 December 2026. 
+    Years with large satellite data gaps (1984, 1985, 1988, 1995 and 1997) are left out of the line, which connects across them.<br />
+    Source: Pekel, J.-F., et al. (2016), JRC Global Surface Water, via Google Earth Engine.
+    Accessed 7 December 2026.
   </p>
 
   <script>
@@ -110,7 +110,9 @@
     }
 
     // ---------- Chart ----------
+    // Years with more than this many km2 of "no observation" are left out of the line.
     const NODATA_LIMIT = 10000;
+
     fetch('data/aral_water_area_v2.csv')
       .then(r => r.text())
       .then(text => {
@@ -120,7 +122,6 @@
         const data = lines.slice(1).map(l => l.split(','))
           .map(r => ({ year: +r[yi], area: +r[ai], nodata: +r[ni] }))
           .sort((a, b) => a.year - b.year);
-        const flagged = data.map(d => d.nodata > NODATA_LIMIT);
 
         new Chart(document.getElementById('areaChart'), {
           type: 'line',
@@ -128,14 +129,13 @@
             labels: data.map(d => d.year),
             datasets: [{
               label: 'Water area (km²)',
+              // null = skip this year; spanGaps joins the line across it
               data: data.map(d => d.nodata > NODATA_LIMIT ? null : d.area),
               borderColor: '#1d6fb8',
               backgroundColor: 'rgba(29,111,184,0.15)',
               fill: true,
               spanGaps: true,
-              tension: 0.2,
-              pointBackgroundColor: flagged.map(f => f ? '#d62728' : '#1d6fb8'),
-              pointRadius: flagged.map(f => f ? 6 : 3)
+              tension: 0.2
             }]
           },
           options: {
