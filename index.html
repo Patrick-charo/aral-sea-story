@@ -12,17 +12,74 @@
   <script src="https://unpkg.com/@maplibre/maplibre-gl-compare@0.5.0/dist/maplibre-gl-compare.js"></script>
 
   <style>
-    body { font-family: system-ui, sans-serif; max-width: 900px; margin: 2rem auto; padding: 0 1rem; }
+    body { font-family: system-ui, sans-serif; max-width: 900px; margin: 2rem auto; padding: 0 1rem; line-height: 1.6; }
     h1 { margin-bottom: 0.25rem; }
     .source { font-size: 0.85rem; color: #555; }
+
+    /* Scroll story: map and cards share ONE parent so the map can stick */
+    #story { position: relative; }
+    #story-sticky { position: sticky; top: 0; height: 50vh; z-index: 1; background: #ddd; border-radius: 8px; overflow: hidden; }
+    #story-map { width: 100%; height: 100%; }
+    .date-badge { position: absolute; top: 10px; left: 10px; z-index: 2; background: rgba(0,0,0,0.65); color: #fff; padding: 4px 10px; border-radius: 4px; font-size: 0.85rem; }
+    .step { min-height: 70vh; display: flex; align-items: center; }
+    .step .card { background: #fff; border-left: 4px solid #1d6fb8; padding: 1rem 1.25rem; box-shadow: 0 2px 10px rgba(0,0,0,0.12); border-radius: 6px; opacity: 0.35; transition: opacity 0.4s; }
+    .step.active .card { opacity: 1; }
+    .step h3 { margin-top: 0; }
+
+    /* Before/after slider */
     #comparison-container { position: relative; height: 500px; margin: 1.5rem 0; }
     .map { position: absolute; top: 0; bottom: 0; width: 100%; }
   </style>
 </head>
 <body>
   <h1>The Aral Sea: Anatomy of a Vanishing Lake</h1>
-  <p>Surface water area in the Aral Sea region, 1984 to 2021.</p>
+  <p>Once the world's fourth-largest lake, the Aral Sea has lost most of its water in a few decades. Scroll to follow what happened.</p>
 
+  <!-- Scroll story -->
+  <div id="story">
+    <div id="story-sticky">
+      <div id="story-map"></div>
+      <div class="date-badge" id="date-badge">Satellite view</div>
+    </div>
+
+    <div class="step" data-lon="60" data-lat="45" data-zoom="5" data-date="2000-08-20">
+      <div class="card">
+        <h3>1. Before</h3>
+        <p>Until the 1960s the Aral Sea was a vast inland sea fed by two great rivers, the Amu Darya and the Syr Darya, and supported fishing towns along its shores. [Add facts here, with a citation.]</p>
+        <p class="source">Earliest MODIS imagery available is from 2000, so this view already shows a shrunken sea.</p>
+      </div>
+    </div>
+
+    <div class="step" data-lon="62.5" data-lat="41.5" data-zoom="6" data-date="2025-08-20">
+      <div class="card">
+        <h3>2. The cause</h3>
+        <p>Large-scale irrigation, mainly for cotton, diverted water from the Amu Darya and Syr Darya before it could reach the sea. The green patches are irrigated land. [Add facts here, with a citation.]</p>
+      </div>
+    </div>
+
+    <div class="step" data-lon="60" data-lat="45" data-zoom="5.5" data-date="2009-08-20">
+      <div class="card">
+        <h3>3. The collapse</h3>
+        <p>As inflows fell, the sea shrank and split into a northern and a southern basin. By 2009 the southern basin was mostly dry. [Add facts here, with a citation.]</p>
+      </div>
+    </div>
+
+    <div class="step" data-lon="59.0" data-lat="43.8" data-zoom="8" data-date="2025-08-20">
+      <div class="card">
+        <h3>4. The consequences</h3>
+        <p>Moynaq was once a fishing port. The shoreline is now far away, and the exposed seabed has brought salt and dust storms, lost fisheries and health problems. [Add facts here, with a citation.]</p>
+      </div>
+    </div>
+
+    <div class="step" data-lon="61.0" data-lat="46.3" data-zoom="7.5" data-date="2025-08-20">
+      <div class="card">
+        <h3>5. The recovery</h3>
+        <p>The Kokaral Dam, completed in 2005, helped hold water in the North Aral Sea, which has partly recovered. The South Aral has not. [Add facts here, with a citation.]</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Before/after slider -->
   <h2>Then and now</h2>
   <div id="comparison-container">
     <div id="before" class="map"></div>
@@ -30,6 +87,8 @@
   </div>
   <p class="source">Left: August 2000. Right: August 2025. Imagery: NASA GIBS, MODIS Terra true colour.</p>
 
+  <!-- Chart -->
+  <h2>Water area over time</h2>
   <canvas id="areaChart"></canvas>
   <p class="source">
     Red points mark years when a large part of the study area had no satellite observation,
@@ -39,23 +98,29 @@
   </p>
 
   <script>
-    // ---------- Chart ----------
-    const NODATA_LIMIT = 10000; // km2 of "no observation" above which a year is flagged
+    // ---------- Shared: NASA GIBS tiles ----------
+    function gibsTiles(date) {
+      return ['https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/' + date + '/GoogleMapsCompatible_Level9/{z}/{y}/{x}.jpg'];
+    }
+    function gibsStyle(date) {
+      return {
+        version: 8,
+        sources: { gibs: { type: 'raster', tiles: gibsTiles(date), tileSize: 256, maxzoom: 9, attribution: 'Imagery: NASA GIBS / MODIS Terra' } },
+        layers: [{ id: 'gibs', type: 'raster', source: 'gibs' }]
+      };
+    }
 
+    // ---------- Chart ----------
+    const NODATA_LIMIT = 10000;
     fetch('data/aral_water_area_v2.csv')
       .then(r => r.text())
       .then(text => {
         const lines = text.trim().split('\n');
         const header = lines[0].split(',').map(h => h.trim());
-        const yi = header.indexOf('year');
-        const ai = header.indexOf('area_km2');
-        const ni = header.indexOf('nodata_km2');
-
-        const data = lines.slice(1)
-          .map(l => l.split(','))
+        const yi = header.indexOf('year'), ai = header.indexOf('area_km2'), ni = header.indexOf('nodata_km2');
+        const data = lines.slice(1).map(l => l.split(','))
           .map(r => ({ year: +r[yi], area: +r[ai], nodata: +r[ni] }))
           .sort((a, b) => a.year - b.year);
-
         const flagged = data.map(d => d.nodata > NODATA_LIMIT);
 
         new Chart(document.getElementById('areaChart'), {
@@ -75,39 +140,44 @@
           },
           options: {
             scales: { y: { beginAtZero: true, title: { display: true, text: 'km²' } } },
-            plugins: {
-              tooltip: {
-                callbacks: {
-                  afterLabel: ctx => 'No-data area: ' + Math.round(data[ctx.dataIndex].nodata).toLocaleString() + ' km²'
-                }
-              }
-            }
+            plugins: { tooltip: { callbacks: { afterLabel: ctx => 'No-data area: ' + Math.round(data[ctx.dataIndex].nodata).toLocaleString() + ' km²' } } }
           }
         });
       });
 
-    // ---------- Before/after map ----------
-    function gibsStyle(date) {
-      return {
-        version: 8,
-        sources: {
-          gibs: {
-            type: 'raster',
-            tiles: ['https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/' + date + '/GoogleMapsCompatible_Level9/{z}/{y}/{x}.jpg'],
-            tileSize: 256,
-            maxzoom: 9,
-            attribution: 'Imagery: NASA GIBS / MODIS Terra'
-          }
-        },
-        layers: [{ id: 'gibs', type: 'raster', source: 'gibs' }]
-      };
-    }
-
     window.addEventListener('load', function () {
+      // ---------- Before/after slider ----------
       const opts = { center: [60, 45], zoom: 5, minZoom: 3 };
       const before = new maplibregl.Map({ container: 'before', style: gibsStyle('2000-08-20'), ...opts });
       const after = new maplibregl.Map({ container: 'after', style: gibsStyle('2025-08-20'), ...opts });
       new maplibregl.Compare(before, after, '#comparison-container', { mousemove: false });
+
+      // ---------- Scroll story ----------
+      const storyMap = new maplibregl.Map({
+        container: 'story-map',
+        style: gibsStyle('2000-08-20'),
+        center: [60, 45], zoom: 5, minZoom: 3,
+        interactive: false
+      });
+      const badge = document.getElementById('date-badge');
+      const steps = document.querySelectorAll('.step');
+      let currentDate = '2000-08-20';
+
+      const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (!entry.isIntersecting) return;
+          steps.forEach(s => s.classList.remove('active'));
+          entry.target.classList.add('active');
+          const d = entry.target.dataset;
+          if (d.date !== currentDate) {
+            storyMap.getSource('gibs').setTiles(gibsTiles(d.date));
+            currentDate = d.date;
+          }
+          badge.textContent = 'Imagery: ' + d.date.slice(0, 7);
+          storyMap.flyTo({ center: [+d.lon, +d.lat], zoom: +d.zoom, duration: 2000 });
+        });
+      }, { threshold: 0.6 });
+      steps.forEach(s => observer.observe(s));
     });
   </script>
 </body>
