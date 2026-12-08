@@ -4,16 +4,32 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>The Aral Sea: Anatomy of a Vanishing Lake</title>
+
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet" />
+  <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+  <link rel="stylesheet" href="https://unpkg.com/@maplibre/maplibre-gl-compare@0.5.0/dist/maplibre-gl-compare.css" />
+  <script src="https://unpkg.com/@maplibre/maplibre-gl-compare@0.5.0/dist/maplibre-gl-compare.js"></script>
+
   <style>
     body { font-family: system-ui, sans-serif; max-width: 900px; margin: 2rem auto; padding: 0 1rem; }
     h1 { margin-bottom: 0.25rem; }
     .source { font-size: 0.85rem; color: #555; }
+    #comparison-container { position: relative; height: 500px; margin: 1.5rem 0; }
+    .map { position: absolute; top: 0; bottom: 0; width: 100%; }
   </style>
 </head>
 <body>
   <h1>The Aral Sea: Anatomy of a Vanishing Lake</h1>
   <p>Surface water area in the Aral Sea region, 1984 to 2021.</p>
+
+  <h2>Then and now</h2>
+  <div id="comparison-container">
+    <div id="before" class="map"></div>
+    <div id="after" class="map"></div>
+  </div>
+  <p class="source">Left: August 2000. Right: August 2025. Imagery: NASA GIBS, MODIS Terra true colour.</p>
+
   <canvas id="areaChart"></canvas>
   <p class="source">
     Source: Pekel, J.-F., et al. (2016), JRC Global Surface Water, via Google Earth Engine.
@@ -21,6 +37,7 @@
   </p>
 
   <script>
+    // ---------- Chart ----------
     fetch('data/aral_water_area.csv')
       .then(r => r.text())
       .then(text => {
@@ -49,6 +66,30 @@
           options: { scales: { y: { beginAtZero: true, title: { display: true, text: 'km²' } } } }
         });
       });
+
+    // ---------- Before/after map ----------
+    function gibsStyle(date) {
+      return {
+        version: 8,
+        sources: {
+          gibs: {
+            type: 'raster',
+            tiles: ['https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/' + date + '/GoogleMapsCompatible_Level9/{z}/{y}/{x}.jpg'],
+            tileSize: 256,
+            maxzoom: 9,
+            attribution: 'Imagery: NASA GIBS / MODIS Terra'
+          }
+        },
+        layers: [{ id: 'gibs', type: 'raster', source: 'gibs' }]
+      };
+    }
+
+    window.addEventListener('load', function () {
+      const opts = { center: [60, 45], zoom: 5, minZoom: 3 };
+      const before = new maplibregl.Map({ container: 'before', style: gibsStyle('2000-08-20'), ...opts });
+      const after = new maplibregl.Map({ container: 'after', style: gibsStyle('2025-08-20'), ...opts });
+      new maplibregl.Compare(before, after, '#comparison-container', { mousemove: false });
+    });
   </script>
 </body>
 </html>
