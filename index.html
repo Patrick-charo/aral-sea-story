@@ -29,6 +29,7 @@
     /* Before/after slider */
     #comparison-container { position: relative; height: 500px; margin: 1.5rem 0; }
     .map { position: absolute; top: 0; bottom: 0; width: 100%; }
+    .references p { padding-left: 2rem; text-indent: -2rem; margin: 0.6rem 0; font-size: 0.9rem; }
   </style>
 </head>
 <body>
@@ -85,7 +86,7 @@
     <div id="before" class="map"></div>
     <div id="after" class="map"></div>
   </div>
-  <p class="source">Left: August 2000. Right: August 2025. Imagery: NASA GIBS, MODIS Terra true colour.</p>
+  <p class="source">Left: August 2000. Right: August 2025. Imagery: NASA GIBS (NASA Earth Science Data Systems, 2021), MODIS Terra true colour (NASA, n.d.).</p>
 
   <!-- Chart -->
   <h2>Water area over time</h2>
@@ -102,10 +103,23 @@
     <li><strong>Data gaps.</strong> In five years (1984, 1985, 1988, 1995 and 1997) more than 10,000 km² of the study area had no satellite observation, so those years are left out of the chart line. In 1988, for example, the data show 0 km² of water and 54,851 km² unobserved. Every other year has under 6,100 km² unobserved, so any cut-off between about 6,100 and 11,200 km² would exclude the same five years.</li>
     <li><strong>Region, not just the sea.</strong> The rectangle is not the Aral Sea itself. It may include other water, such as river channels, delta wetlands and smaller lakes, and it counts seasonal water as well as permanent water. The chart shows water in the region, not the sea's exact area.</li>
     <li><strong>Year-to-year swings.</strong> NASA notes that water levels fluctuated annually between 2009 and 2018 in alternately dry and wet years (NASA Earth Observatory, 2009). In this data the area rises from about 16,500 km² in 2009 to about 21,200 km² in 2010. The overall fall, from about 47,900 km² in 1987 to about 9,400 km² in 2021, is much larger than these swings.</li>
-    <li><strong>Satellite maps.</strong> The maps use MODIS imagery from NASA GIBS at about 250 m per pixel, shown for single dates. MODIS records begin in 2000, so the maps cannot show the sea in 1960 or the early decades of shrinking. Clouds can leave gaps on individual days.</li>
+    <li><strong>Satellite maps.</strong> The maps use MODIS imagery from NASA GIBS (NASA, n.d.; NASA Earth Science Data Systems, 2021) at about 250 m per pixel, shown for single dates. MODIS records begin in 2000, so the maps cannot show the sea in 1960 or the early decades of shrinking. Clouds can leave gaps on individual days.</li>
     <li><strong>Health claims.</strong> Chapter 4 describes a link between the dust and respiratory problems, not a proven cause. Few studies have investigated the hazards to human health in the region (Bartrem et al., 2025).</li>
   </ul>
-
+  <!-- Sources -->
+  <h2>Sources</h2>
+  <div class="references">
+    <p>Bartrem, C., Kurbanov, M. I., Keller, B. D., Fiori, A., von Lindern, I., Khajiev, P. Z., Rustamov, D., Lee, J., Steiner, M., &amp; Paluaniyazova, Z. (2025). Organochlorine pesticides and salinity in Karakalpakstan, Uzbekistan: Environmental health risks associated with the Aral Sea crisis. <em>International Journal of Environmental Research and Public Health</em>, <em>22</em>(11), 1751. https://doi.org/10.3390/ijerph22111751</p>
+    <p>McCartney, M., &amp; Smith, M. (2025, June 4). <em>IWMI leaders call for the recognition of water and aquatic foods in agroecological principles and practice</em>. International Water Management Institute (IWMI). https://www.iwmi.org/blogs/iwmi-leaders-call-for-the-recognition-of-water-and-aquatic-foods-in-agroecological-principles-and-practice/</p>
+    <p>NASA. (n.d.). <em>About MODIS</em>. MODIS Web, NASA Goddard Space Flight Center. Retrieved December 14, 2026, from https://modis.gsfc.nasa.gov/about/</p>
+    <p>NASA Earth Observatory. (2003, August 25). <em>Aral Sea</em>. https://science.nasa.gov/earth/earth-observatory/aral-sea-3730/</p>
+    <p>NASA Earth Observatory. (2009, May 19). <em>World of Change: Shrinking Aral Sea</em>. https://science.nasa.gov/earth/earth-observatory/world-of-change/aral-sea/</p>
+    <p>NASA Earth Observatory. (2012, February 24). <em>The Aral Sea, before the streams ran dry</em>. https://science.nasa.gov/earth/earth-observatory/the-aral-sea-before-the-streams-ran-dry-77193/</p>
+    <p>NASA Earth Observatory. (2017, September 1). <em>New water in the Aral Sea</em>. https://science.nasa.gov/earth/earth-observatory/new-water-in-the-aral-sea-90857/</p>
+    <p>NASA Earth Science Data Systems. (2021, June 9). <em>Global Imagery Browse Services APIs</em>. https://www.earthdata.nasa.gov/engage/open-data-services-software/earthdata-developer-portal/gibs-api</p>
+    <p>Pekel, J.-F., Cottam, A., Gorelick, N., &amp; Belward, A. S. (2016). High-resolution mapping of global surface water and its long-term changes. <em>Nature</em>, <em>540</em>(7633), 418&ndash;422. https://doi.org/10.1038/nature20584</p>
+    <p>Sidik, S. M. (2022, November 30). When the Aral Sea dried up, Central Asia became dustier. <em>Eos</em>. https://eos.org/research-spotlights/when-the-aral-sea-dried-up-central-asia-became-dustier</p>
+  </div>
   <script>
     // ---------- Shared: NASA GIBS tiles ----------
     function gibsTiles(date) {
