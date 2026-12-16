@@ -40,13 +40,9 @@ The full reference list is at the bottom of the live page.
 
 HTML, CSS and JavaScript, with MapLibre GL JS (map), maplibre-gl-compare (slider), Chart.js (chart), Google Earth Engine (data processing), Zotero (references), and Netlify (hosting).
 
-## Run it locally
-
-Open the folder in VS Code and start a local server (for example the Live Server extension). Opening `index.html` by double-clicking will not work, because the browser blocks the chart from reading the CSV file.
-
 ## Acknowledgments
 
-We acknowledge the use of imagery provided by services from NASA's Global Imagery Browse Services (GIBS), part of NASA's Earth Science Data and Information System (ESDIS).
+NASA asks users of GIBS to include this acknowledgement: "We acknowledge the use of imagery provided by services from NASA's Global Imagery Browse Services (GIBS), part of NASA's Earth Science Data and Information System (ESDIS)."
 
 ## Author
 
