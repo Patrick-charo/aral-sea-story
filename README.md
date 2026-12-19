@@ -2,7 +2,7 @@
 
 An interactive scroll story and data visualisation of the Aral Sea, built from satellite imagery and surface-water data. It follows the sea from its decline to the partial recovery of the North Aral, with every factual claim tied to a cited source.
 
-**Live site:** https://aral-sea-story.netlify.app/
+**Live site:** https://aral-sea-story.pcharo60.workers.dev/
 
 ## What it contains
 
