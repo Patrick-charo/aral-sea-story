@@ -96,6 +96,18 @@
     Source: Pekel et al. (2016), JRC Global Surface Water, via Google Earth Engine.
     Accessed 7 December 2026.
   </p>
+
+  <h2>Climate: supply and loss</h2>
+  <p>The sea is fed by rivers that rise in the Pamir and Tien Shan mountains, so snowfall there controls how much water the rivers carry. Heat over the lake region drives evaporation. Choose a variable to compare the three areas.</p>
+  <label for="climateVar">Show: </label>
+  <select id="climateVar">
+    <option value="temp_c">Mean temperature (°C)</option>
+    <option value="precip_mm">Precipitation (mm per year)</option>
+    <option value="snow_mm">Snowfall (mm water equivalent per year)</option>
+  </select>
+  <canvas id="climateChart"></canvas>
+  <p class="source">Climate data: ERA5-Land monthly reanalysis (Muñoz-Sabater et al., 2021), accessed via Google Earth Engine and averaged over three boxes drawn by the author. Pixels are about 11 km across, and values are model-based, not direct measurements. A trend in these lines does not by itself show what caused the sea to shrink.</p>
+  <p>Snowfall in both headwater areas varies strongly from year to year. In the Pamir it ranged from about 390 mm water equivalent (1997) to about 610 mm (1987). Mean snowfall in the decade 2012 to 2021 was lower than in 1984 to 1993 in both areas: about 445 mm against 535 mm in the Pamir, and about 282 mm against 328 mm in the Tien Shan. Mean temperature over the lake region was about 1.6 °C higher in the later decade (11.3 °C against 9.7 °C). Over the same period, the water area in the study region fell by about 80%. The drop in snowfall is much smaller than the drop in water, which is consistent with the sources that point to irrigation diversion as the main cause. These are model-based estimates for boxes drawn by the author. They describe climate conditions, not river flow, and they do not on their own show what caused the sea to shrink.</p>
     <!-- Methodology and limitations -->
   <h2>Methodology and limitations</h2>
   <p>Water area is calculated from the JRC Global Surface Water yearly classification (Pekel et al., 2016), processed in Google Earth Engine. For each year from 1984 to 2021, the area of pixels classed as seasonal or permanent water was added up inside a rectangle covering 57.5°E to 62.5°E and 43.0°N to 47.5°N, at 300 m resolution. The underlying dataset is built from Landsat imagery at 30 m resolution; the totals here were calculated at 300 m.</p>
@@ -104,6 +116,7 @@
     <li><strong>Region, not just the sea.</strong> The rectangle is not the Aral Sea itself. It may include other water, such as river channels, delta wetlands and smaller lakes, and it counts seasonal water as well as permanent water. The chart shows water in the region, not the sea's exact area.</li>
     <li><strong>Year-to-year swings.</strong> NASA notes that water levels fluctuated annually between 2009 and 2018 in alternately dry and wet years (NASA Earth Observatory, 2009). In this data the area rises from about 16,500 km² in 2009 to about 21,200 km² in 2010. The overall fall, from about 47,900 km² in 1987 to about 9,400 km² in 2021, is much larger than these swings.</li>
     <li><strong>Satellite maps.</strong> The maps use MODIS imagery from NASA GIBS (NASA, n.d.; NASA Earth Science Data Systems, 2021), shown for single dates. They start in 2000, the start of NASA's MODIS image series of the Aral Sea (NASA Earth Observatory, 2009), so they cannot show the sea in 1960 or the early decades of shrinking. Clouds can leave gaps on individual days.</li>
+    <li><strong>Climate data.</strong> Temperature, precipitation and snowfall come from ERA5-Land (Muñoz-Sabater et al., 2021), a model-based reanalysis, not direct measurements. Pixels are about 11 km across, and mountain areas have few weather stations to constrain the model. The three boxes (lake region, Pamir, Tien Shan) are rough areas drawn by the author, and averages over them can hide local changes. Snowfall is not river flow: glacier melt, groundwater and losses along the rivers are not captured. Comparing decade averages (1984 to 1993 against 2012 to 2021) is a rough measure and does not show a steady trend.</li>
     <li><strong>Data end in 2021.</strong> The yearly water data used here ends in 2021, so the chart does not cover more recent years, even though the maps show August 2025.</li>
     <li><strong>Health claims.</strong> Chapter 4 describes a link between the dust and respiratory problems, not a proven cause. Few studies have investigated the hazards to human health in the region (Bartrem et al., 2025).</li>
   </ul>
@@ -112,6 +125,7 @@
   <div class="references">
     <p>Bartrem, C., Kurbanov, M. I., Keller, B. D., Fiori, A., von Lindern, I., Khajiev, P. Z., Rustamov, D., Lee, J., Steiner, M., &amp; Paluaniyazova, Z. (2025). Organochlorine pesticides and salinity in Karakalpakstan, Uzbekistan: Environmental health risks associated with the Aral Sea crisis. <em>International Journal of Environmental Research and Public Health</em>, <em>22</em>(11), 1751. https://doi.org/10.3390/ijerph22111751</p>
     <p>McCartney, M., &amp; Smith, M. (2025, June 4). <em>IWMI leaders call for the recognition of water and aquatic foods in agroecological principles and practice</em>. International Water Management Institute (IWMI). https://www.iwmi.org/blogs/iwmi-leaders-call-for-the-recognition-of-water-and-aquatic-foods-in-agroecological-principles-and-practice/</p>
+    <p>Muñoz-Sabater, J., Dutra, E., Agustí-Panareda, A., Albergel, C., Arduini, G., Balsamo, G., Boussetta, S., Choulga, M., Harrigan, S., Hersbach, H., Martens, B., Miralles, D. G., Piles, M., Rodríguez-Fernández, N. J., Zsoter, E., Buontempo, C., &amp; Thépaut, J.-N. (2021). ERA5-Land: A state-of-the-art global reanalysis dataset for land applications. <em>Earth System Science Data</em>, <em>13</em>(9), 4349&ndash;4383. https://doi.org/10.5194/essd-13-4349-2021</p>
     <p>NASA. (n.d.). <em>About MODIS</em>. MODIS Web, NASA Goddard Space Flight Center. Retrieved December 14, 2026, from https://modis.gsfc.nasa.gov/about/</p>
     <p>NASA Earth Observatory. (2003, August 25). <em>Aral Sea</em>. https://science.nasa.gov/earth/earth-observatory/aral-sea-3730/</p>
     <p>NASA Earth Observatory. (2009, May 19). <em>World of Change: Shrinking Aral Sea</em>. https://science.nasa.gov/earth/earth-observatory/world-of-change/aral-sea/</p>
@@ -167,6 +181,39 @@
             scales: { y: { beginAtZero: true, title: { display: true, text: 'km²' } } },
             plugins: { tooltip: { callbacks: { afterLabel: ctx => 'No-data area: ' + Math.round(data[ctx.dataIndex].nodata).toLocaleString() + ' km²' } } }
           }
+        });
+      });
+        // ---------- Climate chart ----------
+    fetch('data/aral_climate.csv')
+      .then(r => r.text())
+      .then(text => {
+        const lines = text.trim().split('\n');
+        const header = lines[0].split(',').map(h => h.trim());
+        const yi = header.indexOf('year');
+        const rows = lines.slice(1).map(l => l.split(',')).sort((a, b) => +a[yi] - +b[yi]);
+        const years = rows.map(r => Math.round(+r[yi]));
+        const regions = [
+          { key: 'lake', label: 'Lake region', color: '#d98e04' },
+          { key: 'pamir', label: 'Pamir (Amu Darya)', color: '#c0392b' },
+          { key: 'tienshan', label: 'Tien Shan (Syr Darya)', color: '#2e8b57' }
+        ];
+        const units = { temp_c: '°C', precip_mm: 'mm per year', snow_mm: 'mm water equivalent per year' };
+        function series(v) {
+          return regions.map(g => {
+            const i = header.indexOf(g.key + '_' + v);
+            return { label: g.label, data: rows.map(r => +r[i]), borderColor: g.color, backgroundColor: g.color, tension: 0.2, pointRadius: 2, fill: false };
+          });
+        }
+        const select = document.getElementById('climateVar');
+        const chart = new Chart(document.getElementById('climateChart'), {
+          type: 'line',
+          data: { labels: years, datasets: series('temp_c') },
+          options: { scales: { y: { title: { display: true, text: units.temp_c } } } }
+        });
+        select.addEventListener('change', () => {
+          chart.data.datasets = series(select.value);
+          chart.options.scales.y.title.text = units[select.value];
+          chart.update();
         });
       });
 
