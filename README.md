@@ -11,6 +11,7 @@ An interactive scroll story and data visualisation of the Aral Sea, built from s
 - **Water-area chart:** yearly surface-water area, 1984 to 2021.
 - **Climate chart:** yearly temperature, precipitation and snowfall for the lake region, the Pamir and the Tien Shan, 1984 to 2021.
 - **Methodology, limitations and sources** sections on the page.
+- **Historical imagery:** a 1964 reconnaissance photograph (NASA Earth Observatory) and Landsat views of Moynaq, mid-1980s and 2025. The script is in `earth-engine/moynaq_landsat.js`.
 
 ## Data
 
@@ -20,6 +21,7 @@ An interactive scroll story and data visualisation of the Aral Sea, built from s
 | MODIS Terra true-colour imagery | NASA GIBS | Story map and slider |
 | Chapter facts | NASA Earth Observatory, IWMI, Eos, Bartrem et al. (2025) | Chapter text |
 | Yearly temperature, precipitation and snowfall, 1984 to 2021 | ERA5-Land (Muñoz-Sabater et al., 2021), via Google Earth Engine | Climate chart |
+| Landsat 5, 8 and 9 surface reflectance | USGS EROS Center, via Google Earth Engine | Moynaq images |
 
 The full reference list is at the bottom of the live page.
 
@@ -38,7 +40,7 @@ Yearly mean temperature and total precipitation and snowfall were averaged over 
 
 - The rectangle includes more than the sea (for example river channels and wetlands) and counts seasonal water, so the chart shows water in the region, not the sea's exact area.
 - The water data ends in 2021.
-- The satellite maps start in 2000, so they cannot show the sea in 1960.
+- The scrolling and slider maps start in 2000. Earlier views are a 1964 photograph and 1985 to 1987 Landsat composites, and neither shows the sea in 1960.
 - Clouds can leave gaps on single days.
 - Climate values come from ERA5-Land, a model-based reanalysis with pixels about 11 km across, not direct measurements. Snowfall is not river flow, and the three boxes are rough areas drawn by the author. Comparing decade averages does not show a steady trend.
 - Chapter 4 describes a link between dust and respiratory problems, not a proven cause. Few studies have investigated the health hazards in the region.

@@ -30,6 +30,8 @@
     #comparison-container { position: relative; height: 500px; margin: 1.5rem 0; }
     .map { position: absolute; top: 0; bottom: 0; width: 100%; }
     .references p { padding-left: 2rem; text-indent: -2rem; margin: 0.6rem 0; font-size: 0.9rem; }
+    .ov-buttons button { font: inherit; font-size: 0.85rem; padding: 4px 12px; margin-right: 6px; border: 1.5px solid #1d6fb8; background: #fff; color: #1d6fb8; border-radius: 16px; cursor: pointer; }
+    .ov-buttons button:hover { background: #1d6fb8; color: #fff; }
   </style>
 </head>
 <body>
@@ -48,6 +50,10 @@
         <h3>1. Before</h3>
         <p>The Aral Sea was once the fourth-largest lake on Earth. Its southern part was fed by the Amu Darya and its northern part by the Syr Darya, and together they formed a large inland lake that moderated the region's continental climate and supported a productive fishing industry. (NASA Earth Observatory, 2003)</p>
         <p class="source">NASA's MODIS image series of the Aral Sea starts in 2000, when the lake was already a fraction of its 1960 extent (NASA Earth Observatory, 2009). This view already shows a shrunken sea.</p>
+        <figure style="margin:0.75rem 0 0;">
+          <img src="images/aral-1964.jpg" alt="Black-and-white satellite photograph of the Aral Sea in August 1964, showing the full sea with Vozrozhdeniya Island and the Amu Darya and Syr Darya river mouths labelled" style="max-width:100%; border-radius:6px;" />
+          <figcaption class="source">The Aral Sea on 22 August 1964, before water levels fell. Image: U.S. Air Force KH-5 (Argon) reconnaissance satellite, declassified and archived by USGS EROS. Source: NASA Earth Observatory (2012).</figcaption>
+        </figure>
       </div>
     </div>
 
@@ -65,10 +71,16 @@
       </div>
     </div>
 
-    <div class="step" data-lon="59.0" data-lat="43.8" data-zoom="8" data-date="2025-08-20">
+    <div class="step" data-overlay="yes" data-lon="59.0" data-lat="43.8" data-zoom="8" data-date="2025-08-20">
       <div class="card">
         <h3>4. The consequences</h3>
         <p>At Moynaq, fishing trawlers that once served a thriving fishing industry now lie stranded on the former seabed. Local fishing communities collapsed as the water grew saltier and species disappeared. The exposed seabed also releases dust storms carrying salt and residues from agricultural pesticides and fertilizers, which have been linked to respiratory problems, although few studies have investigated the hazards to human health. (McCartney & Smith, 2025; Sidik, 2022; Bartrem et al., 2025) </p>
+        <p class="source ov-buttons">Landsat view of the Moynaq area:
+          <button type="button" data-ov="moynaq1985">Mid-1980s</button>
+          <button type="button" data-ov="moynaq2025">2025</button>
+          <button type="button" data-ov="off">Hide</button>
+        </p>
+        <p class="source">Landsat composites for July to September: 1985 to 1987 (33 scenes, Landsat 5) and 2025 (60 scenes, Landsat 8 and 9), cloud-masked and shown at about 60 m per pixel (EROS Center, 2020a, 2020b). Landsat Collection 2 Level-2 images courtesy of the U.S. Geological Survey.</p>
       </div>
     </div>
 
@@ -117,6 +129,7 @@
     <li><strong>Year-to-year swings.</strong> NASA notes that water levels fluctuated annually between 2009 and 2018 in alternately dry and wet years (NASA Earth Observatory, 2009). In this data the area rises from about 16,500 km² in 2009 to about 21,200 km² in 2010. The overall fall, from about 47,900 km² in 1987 to about 9,400 km² in 2021, is much larger than these swings.</li>
     <li><strong>Satellite maps.</strong> The maps use MODIS imagery from NASA GIBS (NASA, n.d.; NASA Earth Science Data Systems, 2021), shown for single dates. They start in 2000, the start of NASA's MODIS image series of the Aral Sea (NASA Earth Observatory, 2009), so they cannot show the sea in 1960 or the early decades of shrinking. Clouds can leave gaps on individual days.</li>
     <li><strong>Climate data.</strong> Temperature, precipitation and snowfall come from ERA5-Land (Muñoz-Sabater et al., 2021), a model-based reanalysis, not direct measurements. Pixels are about 11 km across, and mountain areas have few weather stations to constrain the model. The three boxes (lake region, Pamir, Tien Shan) are rough areas drawn by the author, and averages over them can hide local changes. Snowfall is not river flow: glacier melt, groundwater and losses along the rivers are not captured. Comparing decade averages (1984 to 1993 against 2012 to 2021) is a rough measure and does not show a steady trend.</li>
+    <li><strong>Landsat imagery.</strong> The Moynaq images are median composites of cloud-masked July to September scenes (33 from 1985 to 1987, 60 from 2025), shown at about 60 m per pixel (EROS Center, 2020a, 2020b). Each shows typical summer conditions, not a single day.</li>
     <li><strong>Data end in 2021.</strong> The yearly water data used here ends in 2021, so the chart does not cover more recent years, even though the maps show August 2025.</li>
     <li><strong>Health claims.</strong> Chapter 4 describes a link between the dust and respiratory problems, not a proven cause. Few studies have investigated the hazards to human health in the region (Bartrem et al., 2025).</li>
   </ul>
@@ -124,6 +137,8 @@
   <h2>Sources</h2>
   <div class="references">
     <p>Bartrem, C., Kurbanov, M. I., Keller, B. D., Fiori, A., von Lindern, I., Khajiev, P. Z., Rustamov, D., Lee, J., Steiner, M., &amp; Paluaniyazova, Z. (2025). Organochlorine pesticides and salinity in Karakalpakstan, Uzbekistan: Environmental health risks associated with the Aral Sea crisis. <em>International Journal of Environmental Research and Public Health</em>, <em>22</em>(11), 1751. https://doi.org/10.3390/ijerph22111751</p>
+    <p>Earth Resources Observation and Science (EROS) Center. (2020a). <em>Landsat 4-5 Thematic Mapper Level-2, Collection 2</em> [Data set]. U.S. Geological Survey. https://doi.org/10.5066/P9IAXOVV</p>
+    <p>Earth Resources Observation and Science (EROS) Center. (2020b). <em>Landsat 8-9 Operational Land Imager / Thermal Infrared Sensor Level-2, Collection 2</em> [Data set]. U.S. Geological Survey. https://doi.org/10.5066/P9OGBGM6</p>
     <p>McCartney, M., &amp; Smith, M. (2025, June 4). <em>IWMI leaders call for the recognition of water and aquatic foods in agroecological principles and practice</em>. International Water Management Institute (IWMI). https://www.iwmi.org/blogs/iwmi-leaders-call-for-the-recognition-of-water-and-aquatic-foods-in-agroecological-principles-and-practice/</p>
     <p>Muñoz-Sabater, J., Dutra, E., Agustí-Panareda, A., Albergel, C., Arduini, G., Balsamo, G., Boussetta, S., Choulga, M., Harrigan, S., Hersbach, H., Martens, B., Miralles, D. G., Piles, M., Rodríguez-Fernández, N. J., Zsoter, E., Buontempo, C., &amp; Thépaut, J.-N. (2021). ERA5-Land: A state-of-the-art global reanalysis dataset for land applications. <em>Earth System Science Data</em>, <em>13</em>(9), 4349&ndash;4383. https://doi.org/10.5194/essd-13-4349-2021</p>
     <p>NASA. (n.d.). <em>About MODIS</em>. MODIS Web, NASA Goddard Space Flight Center. Retrieved December 14, 2026, from https://modis.gsfc.nasa.gov/about/</p>
@@ -231,6 +246,26 @@
         center: [60, 45], zoom: 5, minZoom: 3,
         interactive: false
       });
+            // ---------- Landsat overlays (Moynaq) ----------
+      const moynaqCoords = [[58.3, 44.4], [59.5, 44.4], [59.5, 43.5], [58.3, 43.5]];
+      const overlayFiles = { moynaq1985: 'images/moynaq-1985.jpg', moynaq2025: 'images/moynaq-2025.jpg' };
+      let overlaysReady = false;
+      storyMap.on('load', function () {
+        Object.keys(overlayFiles).forEach(function (id) {
+          storyMap.addSource(id, { type: 'image', url: overlayFiles[id], coordinates: moynaqCoords });
+          storyMap.addLayer({ id: id, type: 'raster', source: id, paint: { 'raster-opacity': 0, 'raster-fade-duration': 0 } });
+        });
+        overlaysReady = true;
+      });
+      function showOverlay(which) {
+        if (!overlaysReady) return;
+        Object.keys(overlayFiles).forEach(function (id) {
+          storyMap.setPaintProperty(id, 'raster-opacity', id === which ? 1 : 0);
+        });
+      }
+      document.querySelectorAll('.ov-buttons button').forEach(function (b) {
+        b.addEventListener('click', function () { showOverlay(b.dataset.ov); });
+      });
       const badge = document.getElementById('date-badge');
       const steps = document.querySelectorAll('.step');
       let currentDate = '2000-08-20';
@@ -245,6 +280,7 @@
             storyMap.getSource('gibs').setTiles(gibsTiles(d.date));
             currentDate = d.date;
           }
+          if (!entry.target.dataset.overlay) showOverlay('off');
           badge.textContent = 'Imagery: ' + d.date.slice(0, 7);
           storyMap.flyTo({ center: [+d.lon, +d.lat], zoom: +d.zoom, duration: 2000 });
         });
