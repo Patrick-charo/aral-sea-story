@@ -10,6 +10,7 @@ An interactive scroll story and data visualisation of the Aral Sea, built from s
 - **Before/after slider:** NASA satellite imagery from August 2000 against August 2025.
 - **Water-area chart:** yearly surface-water area, 1984 to 2021.
 - **Climate chart:** yearly temperature, precipitation and snowfall for the lake region, the Pamir and the Tien Shan, 1984 to 2021.
+- **Cover page:** a full-screen opening with the 1964 reconnaissance photograph and three headline figures from the analysis, with animated numbers and a scroll progress bar.
 - **Methodology, limitations and sources** sections on the page.
 - **Historical imagery:** a 1964 reconnaissance photograph (NASA Earth Observatory) and Landsat views of Moynaq, mid-1980s and 2025. The script is in `earth-engine/moynaq_landsat.js`.
 
@@ -35,6 +36,10 @@ The full reference list is at the bottom of the live page.
 ## How the climate numbers were made
 
 Yearly mean temperature and total precipitation and snowfall were averaged over three boxes (lake region, Pamir, Tien Shan) from ERA5-Land monthly data, at about 11 km scale. The script is in `earth-engine/aral_climate.js` and the output is `data/aral_climate.csv`.
+
+## How the Moynaq images were made
+
+July to September scenes were cloud-masked and combined into median composites for a box around Moynaq: 33 Landsat 5 scenes from 1985 to 1987 and 60 Landsat 8 and 9 scenes from 2025. They are exported at about 60 m per pixel and shown as overlays on the story map. Each image shows typical summer conditions, not a single day. The script is in `earth-engine/moynaq_landsat.js`.
 
 ## Limitations
 
